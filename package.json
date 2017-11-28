@@ -24,7 +24,7 @@
     "@parse/simple-mailgun-adapter": "1.0.1",
     "bcryptjs": "2.4.3",
     "body-parser": "1.18.2",
-    "commander": "2.12.1",
+    "commander": "2.12.2",
     "deepcopy": "0.6.3",
     "express": "4.16.2",
     "intersect": "1.0.1",
@@ -65,13 +65,13 @@
     "request-promise": "4.2.2"
   },
   "scripts": {
-    "dev": "npm run build && node bin/dev",
+    "dev": "node init && npm run build && node bin/dev",
     "lint": "eslint --cache ./",
-    "build": "babel src/ -d lib/ --copy-files",
+    "build": "node init && babel src/ -d lib/ --copy-files",
     "pretest": "npm run lint",
     "test": "cross-env MONGODB_VERSION=${MONGODB_VERSION:=3.2.6} MONGODB_STORAGE_ENGINE=mmapv1 TESTING=1 jasmine",
     "coverage": "cross-env MONGODB_VERSION=${MONGODB_VERSION:=3.2.6} MONGODB_STORAGE_ENGINE=mmapv1 TESTING=1 nyc jasmine",
-    "start": "node ./bin/parse-server",
+    "start": "node init && node ./bin/parse-server",
     "prepublish": "npm run build"
   },
   "engines": {
