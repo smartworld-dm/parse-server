@@ -54,7 +54,7 @@
     "bcrypt-nodejs": "0.0.3",
     "cross-env": "5.1.1",
     "deep-diff": "0.3.8",
-    "eslint": "^4.9.0",
+    "eslint": "^4.12.1",
     "eslint-plugin-flowtype": "^2.39.1",
     "gaze": "1.1.2",
     "jasmine": "2.8.0",
@@ -65,13 +65,13 @@
     "request-promise": "4.2.2"
   },
   "scripts": {
-    "dev": "npm run build && node bin/dev",
+    "dev": "node init && npm run build && node bin/dev",
     "lint": "eslint --cache ./",
-    "build": "babel src/ -d lib/ --copy-files",
+    "build": "node init && babel src/ -d lib/ --copy-files",
     "pretest": "npm run lint",
     "test": "cross-env MONGODB_VERSION=${MONGODB_VERSION:=3.2.6} MONGODB_STORAGE_ENGINE=mmapv1 TESTING=1 jasmine",
     "coverage": "cross-env MONGODB_VERSION=${MONGODB_VERSION:=3.2.6} MONGODB_STORAGE_ENGINE=mmapv1 TESTING=1 nyc jasmine",
-    "start": "node ./bin/parse-server",
+    "start": "node init && node ./bin/parse-server",
     "prepublish": "npm run build"
   },
   "engines": {

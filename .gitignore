@@ -38,7 +38,6 @@ node_modules
 .idea
 
 # visual studio code
-.vscode
 
 # Babel.js
 lib/
@@ -52,3 +51,4 @@ lib/
 
 # Folder created by FileSystemAdapter
 /files
+config.bat
